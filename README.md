@@ -241,7 +241,7 @@ This was my final rendition of the table's styling:
 
 ![Rendered Table With Styling](read_me_screenshots/table_with_styling.png)
 
-## Adding a title to the table
+## Adding a Title to the Table
 
 Lastly, gave the table a title. I added the following code into my renderTable function:
 
