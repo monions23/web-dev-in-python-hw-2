@@ -23,6 +23,12 @@ function renderTable(tableData) {
   const tableHead = document.createElement("thead");
   const tableBody = document.createElement("tbody");
 
+  // Add row title
+  const titleRow = document.createElement("tr");
+  const title = document.createElement("th");
+  title.setAttribute("colspan", 2);
+  title.textContent = "U.S. Population By Year";
+
   // Add row and two cells within table head
   // Corresponds with headerContent, which is an array with two columns
   const headerContent = tableData.columns;
@@ -36,6 +42,8 @@ function renderTable(tableData) {
 
   // Append all child elements to specified parent within table head
   table.appendChild(tableHead);
+  tableHead.appendChild(titleRow);
+  titleRow.appendChild(title);
   tableHead.appendChild(headerRow);
   headerRow.appendChild(yearHeader);
   headerRow.appendChild(populationHeader);
@@ -45,22 +53,25 @@ function renderTable(tableData) {
   const bodyContent = tableData.data;
 
   // Have to iterate through each element in bodyContent (each element is one data point)
-  bodyContent.forEach((bodyElement) => {
-    // Add row and two cells within data point
-    const tableRow = document.createElement("tr");
-    const yearCell = document.createElement("td");
-    const populationCell = document.createElement("td");
+  bodyContent
+    .sort((a, b) => a.Year - b.Year)
+    .forEach((bodyElement) => {
+      // Add row and two cells within data point
+      const tableRow = document.createElement("tr");
+      const yearCell = document.createElement("td");
+      const populationCell = document.createElement("td");
 
-    // Specify the content within the row
-    yearCell.textContent = bodyElement.Year;
-    populationCell.textContent = bodyElement.Population;
+      // Specify the content within the row
+      yearCell.textContent = bodyElement.Year;
+      populationCell.textContent =
+        bodyElement.Population.toLocaleString("en-US");
 
-    // Append all child elements to specified parent within table body
-    table.appendChild(tableBody);
-    tableBody.appendChild(tableRow);
-    tableRow.appendChild(yearCell);
-    tableRow.appendChild(populationCell);
-  });
+      // Append all child elements to specified parent within table body
+      table.appendChild(tableBody);
+      tableBody.appendChild(tableRow);
+      tableRow.appendChild(yearCell);
+      tableRow.appendChild(populationCell);
+    });
 
   // Append the finalized table to the HTML
   tableContainer.appendChild(table);
