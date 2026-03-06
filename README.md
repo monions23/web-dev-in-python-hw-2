@@ -127,29 +127,57 @@ Then, I defined the table container in script.js:
 const tableContainer = document.querySelector(".data-table");
 ```
 
-I started with only rendering the table body (which consisted of the data for year and population). This allowed me to acknowledge that I was passing the data correctly into my HTML. I wrote a function which would take in the XHR response as a parameter and render the table body accordingly. Instead of using `.innerHTML`, I created and appended child elements to parent elements in order to create the table body:
+Then, I wrote a function which would take in the XHR response as a parameter and render the table accordingly. I started with only rendering the table body (which consisted of the data for year and population). This allowed me to acknowledge that I was passing the data correctly into my HTML. Then, I added code that would render the table header (**Year** and **Population**). In general, instead of using `.innerHTML`, I created and appended child elements to parent elements in order to create the table body:
 
 ```
 function renderTable(tableData) {
+  // Variables for main table elements: table (parent) and thead/tbody
   const table = document.createElement("table");
+  const tableHead = document.createElement("thead");
   const tableBody = document.createElement("tbody");
 
+  // Add row and two cells within table head
+  // Corresponds with headerContent, which is an array with two columns
+  const headerContent = tableData.columns;
+  const headerRow = document.createElement("tr");
+  const yearHeader = document.createElement("th");
+  const populationHeader = document.createElement("th");
+
+  // Specify the text content for the two header cells
+  yearHeader.textContent = headerContent[0];
+  populationHeader.textContent = headerContent[1];
+
+  // Append all child elements to specified parent within table head
+  table.appendChild(tableHead);
+  tableHead.appendChild(headerRow);
+  headerRow.appendChild(yearHeader);
+  headerRow.appendChild(populationHeader);
+
+  // Add rows within table body
+  // Corresponds with bodyContent, which has more of a JSON-like structure than headerContent
   const bodyContent = tableData.data;
-  bodyContent.forEach((dataElement) => {
+
+  // Have to iterate through each element in bodyContent (each element is one data point)
+  bodyContent.forEach((bodyElement) => {
+
+    // Add row and two cells within data point
     const tableRow = document.createElement("tr");
     const yearCell = document.createElement("td");
     const populationCell = document.createElement("td");
 
-    console.log(dataElement);
-    yearCell.textContent = dataElement.Year;
-    populationCell.textContent = dataElement.Population;
+    // Specify the content within the row
+    yearCell.textContent = bodyElement.Year;
+    populationCell.textContent = bodyElement.Population;
 
+    // Append all child elements to specified parent within table body
     table.appendChild(tableBody);
     tableBody.appendChild(tableRow);
     tableRow.appendChild(yearCell);
     tableRow.appendChild(populationCell);
-    tableContainer.appendChild(table);
   });
+
+  // Append the finalized table to the HTML
+  tableContainer.appendChild(table);
 }
 ```
 
@@ -164,7 +192,3 @@ if (xhr.status === 200) {
 }
 };
 ```
-
-This produced the following result:
-
-![Rendered Table Body](read_me_screenshots/rendered_table_body.png)
